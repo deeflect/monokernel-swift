@@ -1,0 +1,41 @@
+{
+  "manifest_version": 3,
+  "name": "PasteGuard — Offline AI Privacy Shield",
+  "version": "0.1.0",
+  "description": "Scrubs API keys, credit cards, SSNs, and PII in <2 ms 100% offline before paste using MonoKernelMetal.",
+  "permissions": [
+    "activeTab",
+    "nativeMessaging",
+    "storage"
+  ],
+  "host_permissions": [
+    "https://chatgpt.com/*",
+    "https://claude.ai/*",
+    "https://gemini.google.com/*",
+    "https://mail.google.com/*",
+    "https://*.atlassian.net/*"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "PasteGuard Offline Shield"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://chatgpt.com/*",
+        "https://claude.ai/*",
+        "https://gemini.google.com/*",
+        "https://mail.google.com/*",
+        "https://*.atlassian.net/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}

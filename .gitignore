@@ -1,0 +1,13 @@
+.build/
+.swiftpm/
+*.xcodeproj
+*.xcworkspace
+xcuserdata/
+.DS_Store
+__pycache__/
+*.pyc
+*.air
+*.metallib
+
+# Local development brief
+/PROMPT.md
